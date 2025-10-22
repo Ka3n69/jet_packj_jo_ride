@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqgro6pqcdsun"]
+
+[ext_resource type="PackedScene" uid="uid://220vuhbvamr6" path="res://scnes/platform.tscn" id="1_t543e"]
+[ext_resource type="Script" uid="uid://cqpdkifm017jn" path="res://scnes/world.gd" id="1_vilfe"]
+[ext_resource type="PackedScene" uid="uid://dc4evfij02fvm" path="res://scnes/player.tscn" id="2_mwsyp"]
+[ext_resource type="PackedScene" uid="uid://ig8n35xxaof" path="res://scnes/enemy__spawner.tscn" id="3_vilfe"]
+
+[node name="world" type="Node2D"]
+script = ExtResource("1_vilfe")
+
+[node name="platform" parent="." instance=ExtResource("1_t543e")]
+position = Vector2(410.00003, 1023)
+scale = Vector2(3.5645661, 1.5289221)
+
+[node name="platform2" parent="." instance=ExtResource("1_t543e")]
+position = Vector2(334, -60)
+scale = Vector2(3.5645661, 1.5289221)
+
+[node name="player" parent="." instance=ExtResource("2_mwsyp")]
+position = Vector2(197, 382)
+scale = Vector2(-6.777, 6.616)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(920, 515)
+scale = Vector2(0.5, 0.5)
+
+[node name="enemy _spawner" parent="." instance=ExtResource("3_vilfe")]
+position = Vector2(2288, 463)
+
+[node name="enemy _spawner2" parent="." instance=ExtResource("3_vilfe")]
+position = Vector2(1220, 866)
+
+[node name="enemy _spawner3" parent="." instance=ExtResource("3_vilfe")]
+position = Vector2(1286, 116)
+
+[node name="enemy _spawner4" parent="." instance=ExtResource("3_vilfe")]
+position = Vector2(1808, 678)

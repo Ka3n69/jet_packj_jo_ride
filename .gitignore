@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+# Godot build + import files
+.import/
+.export/
+.project_metadata/
+*.import
+*.tmp
+*.translation
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
