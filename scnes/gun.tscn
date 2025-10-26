@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbh2uqsa4jr8q"]
+
+[ext_resource type="Script" uid="uid://pdv6oiemh4nq" path="res://scripts/gun.gd" id="1_2xnac"]
+[ext_resource type="PackedScene" uid="uid://g5o3geyj4wq8" path="res://scnes/gun_point.tscn" id="2_38a08"]
+[ext_resource type="Texture2D" uid="uid://cvldc6bd68qdu" path="res://icon.svg" id="3_x7uf0"]
+
+[node name="gun" type="Node2D"]
+script = ExtResource("1_2xnac")
+
+[node name="Shoot_cool_down" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="gun_point" parent="." instance=ExtResource("2_38a08")]
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(0.06640621, 0.08203132)
+texture = ExtResource("3_x7uf0")
+
+[connection signal="timeout" from="Shoot_cool_down" to="." method="_on_shoot_cool_down_timeout"]

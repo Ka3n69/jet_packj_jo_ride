@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://dd2c5kinsyx6u"]
+
+[ext_resource type="Script" uid="uid://de4i3qg2waj7" path="res://scripts/loot_spawner.gd" id="1_ed4c2"]
+
+[node name="loot_spawner" type="Node2D"]
+script = ExtResource("1_ed4c2")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="Marker2D2" type="Marker2D" parent="."]
+position = Vector2(0, 2)
+
+[node name="Marker2D3" type="Marker2D" parent="."]
+position = Vector2(0, 3)
+
+[node name="Marker2D4" type="Marker2D" parent="."]
+
+[node name="Marker2D5" type="Marker2D" parent="."]
+position = Vector2(0, 4)
+
+[node name="Marker2D6" type="Marker2D" parent="."]
+position = Vector2(0, 5)

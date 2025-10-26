@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://b2x0pa7wxraih"]
+
+[ext_resource type="Script" uid="uid://bq2g5dqmh7a67" path="res://scripts/normal_bullet.gd" id="1_8ihjw"]
+[ext_resource type="Texture2D" uid="uid://cvldc6bd68qdu" path="res://icon.svg" id="1_chjvc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_o8on7"]
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ihjw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j0oqe"]
+
+[node name="normal_bullet" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_o8on7")
+gravity_scale = 0.0
+script = ExtResource("1_8ihjw")
+
+[node name="gun_kill" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gun_kill"]
+shape = SubResource("RectangleShape2D_8ihjw")
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(-7.4505806e-07, 0.41466796)
+scale = Vector2(0.15624999, 0.14710419)
+texture = ExtResource("1_chjvc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_j0oqe")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="body_entered" from="gun_kill" to="." method="_on_gun_kill_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

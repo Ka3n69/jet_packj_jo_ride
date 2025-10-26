@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://deli38wn5t73p"]
+
+[node name="nuke" type="RigidBody2D"]

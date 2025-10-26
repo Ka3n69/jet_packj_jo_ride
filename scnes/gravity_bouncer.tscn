@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://wucuuutcex7t"]
+
+[ext_resource type="Texture2D" uid="uid://cvldc6bd68qdu" path="res://icon.svg" id="1_fllbf"]
+[ext_resource type="Script" uid="uid://sorx5cl777wp" path="res://scripts/rico_che_gun.gd" id="1_vi7u7"]
+
+[node name="gravity_bouncer" type="Node2D"]
+script = ExtResource("1_vi7u7")
+
+[node name="gun_pont" type="Marker2D" parent="."]
+
+[node name="Icon" type="Sprite2D" parent="."]
+scale = Vector2(0.0625, 0.05859372)
+texture = ExtResource("1_fllbf")
+
+[node name="gun_cool_down" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="gun_cool_down" to="." method="_on_gun_cool_down_timeout"]

@@ -1,0 +1,61 @@
+[gd_scene load_steps=2 format=3 uid="uid://dodderug0r5mi"]
+
+[ext_resource type="Script" uid="uid://br3wpe4ejw2dr" path="res://scripts/gui.gd" id="1_hy2it"]
+
+[node name="gui" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 145.0
+offset_right = 2.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_hy2it")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -569.0
+offset_top = -466.0
+offset_right = -388.0
+offset_bottom = -443.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+
+[node name="HBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Highscore_label" type="Label" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "HIGH SCORE: 1 BILLION"
+
+[node name="exp_bar" type="Label" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "exp bar:"
+
+[node name="chest_menu" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_right = -220.0
+offset_bottom = 40.0
+grow_horizontal = 2
+scale = Vector2(11.95154, 9.752178)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="chest_menu"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
