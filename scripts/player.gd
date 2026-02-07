@@ -1,37 +1,47 @@
 extends CharacterBody2D
+
+
+
 @onready var beamer: Area2D = $beamer
 #Shield, Homer ring, Extra hearts , Chest , Nukes (Seperately) -- A chest spawn every 100 score 
 #code related with shield
-@onready var shield:  = $Shield
+@onready var shield: Area2D = $shield
+@onready var dash_position  = get_node("dash_position")
+var shield_durability
 var shield_active: bool = true
 var xp
-var extra_hearts  : int = 2
-const UP_SPEED = 1200
+var extra_hearts  : float = 0.1
+const UP_SPEED = 1500
 const DOWN_SPEED = 40
 @onready var platform: StaticBody2D = $"../platform"
-
-func _ready() -> void:
-	xp = 0
+var starting_position
+var life_steal: bool = true
+var soul_modifier
+var horizontal_speed = 1500
+func on_nuke_started():
 	
-func _process(delta: float) -> void:
-	if not shield_active and is_instance_valid(shield):
-		shield.monitorable = false
-		shield.monitor = false
-	if shield_active and is_instance_valid(shield):
-		shield.monitorable = false
-		shield.monitor = false
-		
-	pass
-		
-		
+	print("Hey i am a nuke")
+
+#dash mechanic 
+func _player_dash():
+	velocity.x += -1 * UP_SPEED  
+	print("The player is in dash")
+
+func _ready() -> void:	
+	soul_modifier  = 0
+	shield_durability = 1
+	starting_position = position
+	xp = 0
+
 
 
 func _physics_process(delta: float) -> void:
 	
-	
+	if Input.is_action_pressed("dash"):
+		_player_dash()
 	# Add the gravity.
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity.y += get_gravity().y * delta
 
 	# Handle jump.
 
@@ -39,38 +49,109 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	
+	
+	
+	
+	velocity = Vector2.ZERO
 	if Input.is_action_pressed("hover"):
 		velocity.y = -1 * UP_SPEED 
-	else:
+	if Input.is_action_pressed("go_down"):
 		velocity.y = 1 * UP_SPEED 
-
+	if Input.is_action_pressed("move_forward"):
+		velocity.x = 1 * horizontal_speed
+	if Input.is_action_pressed("move_backward"):
+		velocity.x = -1  * horizontal_speed
+	
 	move_and_slide()
 
+	
 	
 
 func _on_beamer_body_entered(body: Node2D) -> void:
 	if body == StaticBody2D:
 		pass
 	
-	body.queue_free()
-	increase_exp()
+	_kill_enemy(body)
 
 func _on_kill_zone_body_entered(body: Node2D) -> void:
 	if extra_hearts >= 1:
 		extra_hearts -= 1
 		pass
-	else:
+	if extra_hearts <= 1:
 		queue_free()
 
 
-func _on_shield_body_entered(body: Node2D) -> void:
-	if body == StaticBody2D:
-		pass
-	body.queue_free()
-	increase_exp()
+
+
 func increase_exp():
 	xp += randi_range(3,5)
 	if xp >= 100:
 		#add reward function
 		xp = 0
+		
+
+
+func _on_shield_body_entered(body: Node2D) -> void:
+	print(body)
+	if shield_active:
+		_shield_absorb_hit(body)
+		
+
+
+	
+func _shield_absorb_hit(enemy):
+		shield_durability -= 1
+		if enemy == StaticBody2D:
+			pass
+
+		print(enemy)
+		_kill_enemy(enemy)
+		if shield_durability == 0:
+			shield.visible = false
+			print("shield disabled")
+			shield.monitorable = false
+			shield.monitoring = false
+			var cool_down = Timer.new()
+			cool_down.one_shot = true
+			cool_down.autostart = true
+			cool_down.wait_time = 5
+			add_child(cool_down)
+			cool_down.connect("timeout",Callable(self,"reset_shield_timer"))
+			cool_down.start()
+	
+			
+func reset_shield_timer():
+	shield.visible = true
+	shield_durability = 2
+	shield.monitorable = true
+	shield.monitoring = true
+	
+	
+
+
+func _on_homer_ring_body_entered(body: Node2D) -> void:
+		_homer_ring(body)
+		
+		
+func _homer_ring(enemy):
+	if enemy == StaticBody2D:
+		pass
+	_kill_enemy(enemy)
+
+func _kill_enemy(enemy):
+	enemy.queue_free()
+	increase_exp()
+	if life_steal:
+		life_steal_updater()
+
+	
+func life_steal_updater():
+		soul_modifier += 0.5
+		
+		if soul_modifier == 1:
+			print("Health updated")
+			extra_hearts += 1
+			soul_modifier = 0
+			
+		
 		

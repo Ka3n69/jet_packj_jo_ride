@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqwqbxltm5wd4"]
+
+[ext_resource type="Script" uid="uid://cmchn0jbcb13y" path="res://rocket_mini_gun.gd" id="1_vg357"]
+[ext_resource type="Texture2D" uid="uid://cvldc6bd68qdu" path="res://icon.svg" id="2_bci41"]
+
+[node name="rocket_mini_gun" type="Node2D"]
+script = ExtResource("1_vg357")
+
+[node name="Icon" type="Sprite2D" parent="."]
+scale = Vector2(0.25, 0.2421875)
+texture = ExtResource("2_bci41")
+
+[node name="bullet_posiition" type="Marker2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

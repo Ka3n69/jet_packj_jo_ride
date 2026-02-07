@@ -1,47 +1,46 @@
-[gd_scene load_steps=2 format=3 uid="uid://ig8n35xxaof"]
+[gd_scene format=3 uid="uid://ig8n35xxaof"]
 
 [ext_resource type="Script" uid="uid://breyy35f0qoo" path="res://scripts/enemy__spawner.gd" id="1_2nbd6"]
 
-[node name="enemy _spawner" type="Node2D"]
+[node name="enemy _spawner" type="Node2D" unique_id=498450006]
 script = ExtResource("1_2nbd6")
 
-[node name="spawn_cool_down" type="Timer" parent="."]
-wait_time = 0.25
+[node name="spawn_cool_down" type="Timer" parent="." unique_id=1752106620]
 autostart = true
 
-[node name="spawn_points" type="Node2D" parent="."]
+[node name="spawn_points" type="Node2D" parent="." unique_id=1620598392]
 
-[node name="1" type="Marker2D" parent="spawn_points"]
+[node name="1" type="Marker2D" parent="spawn_points" unique_id=1295936883]
 position = Vector2(312.00003, 110.99999)
 rotation = 3.1415927
 scale = Vector2(0.015, 0.015)
 
-[node name="2" type="Marker2D" parent="spawn_points"]
+[node name="2" type="Marker2D" parent="spawn_points" unique_id=325323662]
 position = Vector2(317, 138)
 rotation = 3.1415927
 scale = Vector2(0.015, 0.015)
 
-[node name="3" type="Marker2D" parent="spawn_points"]
+[node name="3" type="Marker2D" parent="spawn_points" unique_id=12689110]
 position = Vector2(337.00003, 309)
 rotation = 3.1415927
 scale = Vector2(0.015, 0.015)
 
-[node name="4" type="Marker2D" parent="spawn_points"]
+[node name="4" type="Marker2D" parent="spawn_points" unique_id=1377641244]
 position = Vector2(338, 345)
 rotation = 3.1415927
 scale = Vector2(0.015, 0.015)
 
-[node name="5" type="Marker2D" parent="spawn_points"]
+[node name="5" type="Marker2D" parent="spawn_points" unique_id=1573989318]
 position = Vector2(337.00003, 281)
 rotation = 3.1415927
 scale = Vector2(0.015, 0.015)
 
-[node name="6" type="Marker2D" parent="spawn_points"]
+[node name="6" type="Marker2D" parent="spawn_points" unique_id=1028890812]
 position = Vector2(325, 196.00002)
 rotation = 3.1415927
 scale = Vector2(0.015, 0.015)
 
-[node name="7" type="Marker2D" parent="spawn_points"]
+[node name="7" type="Marker2D" parent="spawn_points" unique_id=1720967180]
 position = Vector2(321, 161)
 rotation = 3.1415927
 scale = Vector2(0.015, 0.015)

@@ -1,53 +1,58 @@
-[gd_scene load_steps=8 format=3 uid="uid://cqgro6pqcdsun"]
+[gd_scene format=3 uid="uid://cqgro6pqcdsun"]
 
 [ext_resource type="PackedScene" uid="uid://220vuhbvamr6" path="res://scnes/platform.tscn" id="1_t543e"]
 [ext_resource type="Script" uid="uid://cqpdkifm017jn" path="res://scripts/world.gd" id="1_vilfe"]
 [ext_resource type="PackedScene" uid="uid://dc4evfij02fvm" path="res://scnes/player.tscn" id="2_mwsyp"]
 [ext_resource type="PackedScene" uid="uid://ig8n35xxaof" path="res://scnes/enemy__spawner.tscn" id="3_vilfe"]
 [ext_resource type="PackedScene" uid="uid://dodderug0r5mi" path="res://scnes/gui.tscn" id="5_h8l28"]
+[ext_resource type="PackedScene" uid="uid://dd2c5kinsyx6u" path="res://scnes/loot_spawner.tscn" id="6_3d5fw"]
+[ext_resource type="PackedScene" uid="uid://cio2t0qbdcrrf" path="res://scnes/enemy_border.tscn" id="7_m6h85"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h8l28"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3d5fw"]
 friction = 0.0
 
-[node name="world" type="Node2D"]
+[node name="world" type="Node2D" unique_id=147061529]
 script = ExtResource("1_vilfe")
 
-[node name="platform" parent="." instance=ExtResource("1_t543e")]
+[node name="platform" parent="." unique_id=2123129423 instance=ExtResource("1_t543e")]
 position = Vector2(405.00003, 1019.00006)
 scale = Vector2(3.5645661, 1.5289221)
 physics_material_override = SubResource("PhysicsMaterial_h8l28")
 
-[node name="platform2" parent="." instance=ExtResource("1_t543e")]
+[node name="platform2" parent="." unique_id=1189801854 instance=ExtResource("1_t543e")]
 position = Vector2(334, -60)
 scale = Vector2(3.5645661, 1.5289221)
 physics_material_override = SubResource("PhysicsMaterial_3d5fw")
 
-[node name="player" parent="." instance=ExtResource("2_mwsyp")]
+[node name="player" parent="." unique_id=13170782 instance=ExtResource("2_mwsyp")]
 position = Vector2(197, 382)
 scale = Vector2(-5.012, 4.892)
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="dash_position" type="Marker2D" parent="player" unique_id=1719072642]
+position = Vector2(-72.625694, 0.20441535)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1139995869]
 position = Vector2(920, 515)
 scale = Vector2(0.5, 0.5)
 
-[node name="enemy _spawner" parent="." groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
+[node name="enemy _spawner" parent="." unique_id=729698275 groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
 position = Vector2(2228, 315)
 
-[node name="enemy _spawner2" parent="." groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
+[node name="enemy _spawner2" parent="." unique_id=748174823 groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
 position = Vector2(1677, 829)
 
-[node name="enemy _spawner3" parent="." groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
+[node name="enemy _spawner3" parent="." unique_id=939549015 groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
 position = Vector2(2262, 609)
 
-[node name="enemy _spawner4" parent="." groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
+[node name="enemy _spawner4" parent="." unique_id=790401380 groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
 position = Vector2(1719, -41)
 
-[node name="enemy _spawner5" parent="." groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
+[node name="enemy _spawner5" parent="." unique_id=1676790602 groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
 position = Vector2(1956, 107)
 
-[node name="gui" parent="." instance=ExtResource("5_h8l28")]
+[node name="gui" parent="." unique_id=2137245975 instance=ExtResource("5_h8l28")]
 anchors_preset = 10
 anchor_bottom = 0.0
 offset_left = 578.0
@@ -55,5 +60,18 @@ offset_top = 516.0
 offset_right = 599.0
 offset_bottom = 516.0
 grow_vertical = 1
+
+[node name="loot_spawner" parent="." unique_id=418670352 instance=ExtResource("6_3d5fw")]
+position = Vector2(2495, 430)
+
+[node name="enemy_border" parent="." unique_id=1938801994 instance=ExtResource("7_m6h85")]
+position = Vector2(-103.99999, 102.99999)
+rotation = -3.1415927
+scale = Vector2(-12.507347, -6.3407254)
+
+[node name="enemy_border2" parent="." unique_id=266263900 instance=ExtResource("7_m6h85")]
+position = Vector2(1944.9999, 102.00001)
+rotation = -3.1415927
+scale = Vector2(-12.507347, -6.3407254)
 
 [connection signal="increase_enemy_speed" from="." to="enemy _spawner" method="_on_world_increase_enemy_speed"]

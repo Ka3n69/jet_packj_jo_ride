@@ -1,19 +1,14 @@
-[gd_scene load_steps=11 format=3 uid="uid://dc4evfij02fvm"]
+[gd_scene format=3 uid="uid://dc4evfij02fvm"]
 
 [ext_resource type="Script" uid="uid://b41woh8rgjir4" path="res://scripts/player.gd" id="1_6fwmd"]
 [ext_resource type="Texture2D" uid="uid://0yyafpjuwk0r" path="res://lilpataka.png" id="2_6fwmd"]
+[ext_resource type="PackedScene" uid="uid://kd2kpmbtw8p8" path="res://scnes/beamer.tscn" id="2_xtu23"]
 [ext_resource type="PackedScene" uid="uid://bbh2uqsa4jr8q" path="res://scnes/gun.tscn" id="3_iyr13"]
 [ext_resource type="PackedScene" uid="uid://wucuuutcex7t" path="res://scnes/gravity_bouncer.tscn" id="4_yi1ki"]
+[ext_resource type="PackedScene" uid="uid://dqwqbxltm5wd4" path="res://scnes/rocket_mini_gun.tscn" id="6_tdu7y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6fwmd"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iyr13"]
-size = Vector2(20, 52)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yi1ki"]
-size = Vector2(18, 24)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_6fwmd"]
+size = Vector2(14, 9)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iyr13"]
 atlas = ExtResource("2_6fwmd")
@@ -30,55 +25,39 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="player" type="CharacterBody2D"]
+[node name="player" type="CharacterBody2D" unique_id=100138826]
 script = ExtResource("1_6fwmd")
 
-[node name="kill_zone" type="Area2D" parent="."]
+[node name="kill_zone" type="Area2D" parent="." unique_id=382887601]
 collision_layer = 2
 collision_mask = 2
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="kill_zone"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="kill_zone" unique_id=1691623275]
+position = Vector2(-1, 1.5)
 shape = SubResource("RectangleShape2D_6fwmd")
 
-[node name="beamer" type="Area2D" parent="."]
-collision_layer = 2
-collision_mask = 2
+[node name="beamer" parent="." unique_id=827282327 instance=ExtResource("2_xtu23")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="beamer"]
-position = Vector2(0, 36)
-shape = SubResource("RectangleShape2D_iyr13")
-
-[node name="shield" type="Area2D" parent="."]
-collision_layer = 2
-collision_mask = 2
-monitoring = false
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="shield"]
-position = Vector2(-68, 3)
-shape = SubResource("RectangleShape2D_yi1ki")
-
-[node name="homer_ring" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="homer_ring"]
-scale = Vector2(2.9679933, 2.5438628)
-shape = SubResource("CircleShape2D_6fwmd")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1768990982]
+light_mask = 2
+visibility_layer = 2
 shape = SubResource("RectangleShape2D_6fwmd")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1703396069]
 position = Vector2(-1, -4.249999)
 scale = Vector2(1.3750001, 1.65625)
 sprite_frames = SubResource("SpriteFrames_yi1ki")
 flip_h = true
 
-[node name="gun" parent="." instance=ExtResource("3_iyr13")]
+[node name="gun" parent="." unique_id=849476700 instance=ExtResource("3_iyr13")]
 position = Vector2(-15, -37)
 
-[node name="rico_che_gun" parent="." instance=ExtResource("4_yi1ki")]
+[node name="rico_che_gun" parent="." unique_id=814618170 instance=ExtResource("4_yi1ki")]
 position = Vector2(-34, -53)
+
+[node name="rocket_mini_gun" parent="." unique_id=937527732 instance=ExtResource("6_tdu7y")]
+position = Vector2(-41, -16)
+scale = Vector2(-0.39420968, 0.29023126)
 
 [connection signal="body_entered" from="kill_zone" to="." method="_on_kill_zone_body_entered"]
 [connection signal="body_entered" from="beamer" to="." method="_on_beamer_body_entered"]
-[connection signal="body_entered" from="shield" to="." method="_on_shield_body_entered"]

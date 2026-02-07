@@ -2,6 +2,7 @@ extends Node2D
 var bullet: PackedScene
 @onready var gun_pont: Marker2D = $gun_pont
 var bulllet_scene
+var enable :bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,4 +30,5 @@ func shoot_bullet():
 
 
 func _on_gun_cool_down_timeout() -> void:
-	shoot_bullet()
+	if enable:
+		shoot_bullet()

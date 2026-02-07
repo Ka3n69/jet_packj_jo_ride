@@ -1,3 +1,35 @@
-[gd_scene format=3 uid="uid://deli38wn5t73p"]
+[gd_scene load_steps=6 format=3 uid="uid://deli38wn5t73p"]
 
-[node name="nuke" type="RigidBody2D"]
+[ext_resource type="Script" uid="uid://h65vhrqeyp6u" path="res://scripts/nuke.gd" id="1_ie05r"]
+[ext_resource type="Texture2D" uid="uid://cvldc6bd68qdu" path="res://icon.svg" id="2_vfyvp"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ie05r"]
+friction = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5knnr"]
+size = Vector2(51, 49)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2fceq"]
+
+[node name="nuke" type="RigidBody2D" groups=["nuke_group"]]
+physics_material_override = SubResource("PhysicsMaterial_ie05r")
+script = ExtResource("1_ie05r")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.5, -1.5)
+shape = SubResource("RectangleShape2D_5knnr")
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(-0.50000095, -3.0000005)
+scale = Vector2(0.4296875, 0.40625)
+texture = ExtResource("2_vfyvp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+light_mask = 2
+visibility_layer = 2
+shape = SubResource("RectangleShape2D_2fceq")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

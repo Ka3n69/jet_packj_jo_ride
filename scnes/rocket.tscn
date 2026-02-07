@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3 uid="uid://cao75plrokenc"]
+
+[ext_resource type="Script" uid="uid://c0qgj8j2uc1vr" path="res://scripts/rocket.gd" id="1_x2rjh"]
+[ext_resource type="Texture2D" uid="uid://cvldc6bd68qdu" path="res://icon.svg" id="2_c30bf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2xfth"]
+size = Vector2(111, 139)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x2rjh"]
+size = Vector2(115, 137)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2xfth"]
+radius = 187.18173
+
+[node name="rocket" type="RigidBody2D"]
+script = ExtResource("1_x2rjh")
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(-1.4999981, 5.5000005)
+scale = Vector2(0.88281256, 1.1015624)
+texture = ExtResource("2_c30bf")
+
+[node name="bullet_collider" type="CollisionShape2D" parent="."]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(-2.5, 4.5)
+shape = SubResource("RectangleShape2D_2xfth")
+
+[node name="rocket_life_span" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="enemy_collider" type="Area2D" parent="."]
+light_mask = 2
+visibility_layer = 2
+collision_layer = 2
+collision_mask = 2
+
+[node name="Area2D" type="CollisionShape2D" parent="enemy_collider"]
+position = Vector2(-0.5, 3.5)
+shape = SubResource("RectangleShape2D_x2rjh")
+
+[node name="aod" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="rocket_explosive_range" type="CollisionShape2D" parent="aod"]
+shape = SubResource("CircleShape2D_2xfth")
+disabled = true
+
+[connection signal="timeout" from="rocket_life_span" to="." method="_on_rocket_life_span_timeout"]
+[connection signal="body_entered" from="enemy_collider" to="." method="_on_enemy_collider_body_entered"]
+[connection signal="body_entered" from="aod" to="." method="_on_aod_body_entered"]

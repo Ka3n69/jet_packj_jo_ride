@@ -1,10 +1,12 @@
 extends RigidBody2D
-var speed = 60000
+var speed = 80000
 var exp_element: PackedScene
 var Exp
 @onready var exp_spawn: Marker2D = $exp_spawn
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	add_to_group("enemy_group")
+
 	pass # Replace with function body.
 
 

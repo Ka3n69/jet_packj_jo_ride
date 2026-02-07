@@ -1,0 +1,29 @@
+November 7 2025:
+	i got a bit distracted
+	i should have been studying but i ended up adding a lifesteal mchanism
+	its pretty rough right now it requires alot of tuning , and maybe even behaviour changes
+	but i definetly works it works the way it is suppose t0, wwere only trying to set the base system up
+	right now so we are doing fine in that regard. Now i am gonna go study will probably touch this project waay later
+	
+December 13 saturday 2025-
+	Just checking in to the project i had a really strong urge to get some work done so il get something dod ne atleast
+	okay yeah so the passion is absolutely killing me inside and i reallly want to work on the project
+	i added a rocket scene and rocket_mini_gun scene the basic creation of the bullet is done now we just need to make the rocket behaviour
+	but not right now right now il just organize the project better then we can work on it better later
+
+
+December 19 friday 2025-
+	i should have been studying but here i am coding like a idiot again, i love this stuff
+	even though it would be better i studied i could really use a code session, il get the rocket 
+	launcher mini gun working by today even though it is a small addition it goes a long way, this
+	starts my productivity grind for today lets be productive guys
+	
+			SO YES WE DID IT WE ADDED TH E ROCKET MINI GUN AND THE DESIRABLE BEHAVIOUR
+			one side note though there is this weird issue where the bomb just tags another enemy
+			and goes on tagging (never dying) this is easy to fix so il do it,
+			Update: I couldnt fix it fully but this has been a fruitful development will fix it later
+			but wow okay
+
+
+
+January 18, Sunday

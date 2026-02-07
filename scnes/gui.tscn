@@ -44,6 +44,10 @@ text = "HIGH SCORE: 1 BILLION"
 layout_mode = 2
 text = "exp bar:"
 
+[node name="health_label" type="Label" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "HEALTH : 0"
+
 [node name="chest_menu" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 5

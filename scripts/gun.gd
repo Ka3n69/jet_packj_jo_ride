@@ -1,7 +1,7 @@
 extends Node2D
 var bullet_scene
 var bullet
-var gun_enable: bool = true
+var gun_enable: bool = false
 var marker_position  
 @onready var gun_point: Marker2D = $gun_point
 
@@ -11,8 +11,7 @@ func _ready() -> void:
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
 
 func create_bullet():
 	
