@@ -30,15 +30,9 @@ physics_material_override = SubResource("PhysicsMaterial_3d5fw")
 position = Vector2(197, 382)
 scale = Vector2(-5.012, 4.892)
 
-[node name="dash_position" type="Marker2D" parent="player" unique_id=1719072642]
-position = Vector2(-72.625694, 0.20441535)
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1139995869]
 position = Vector2(920, 515)
 scale = Vector2(0.5, 0.5)
-
-[node name="enemy _spawner" parent="." unique_id=729698275 groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
-position = Vector2(2228, 315)
 
 [node name="enemy _spawner2" parent="." unique_id=748174823 groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
 position = Vector2(1677, 829)
@@ -73,5 +67,3 @@ scale = Vector2(-12.507347, -6.3407254)
 position = Vector2(1944.9999, 102.00001)
 rotation = -3.1415927
 scale = Vector2(-12.507347, -6.3407254)
-
-[connection signal="increase_enemy_speed" from="." to="enemy _spawner" method="_on_world_increase_enemy_speed"]

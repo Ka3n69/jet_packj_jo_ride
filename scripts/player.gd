@@ -1,7 +1,8 @@
 extends CharacterBody2D
-
-
-
+var beamer_active: bool = false
+@onready var dash_timer: Timer = $dash_timer
+var DASH_SPEED = 16000
+var dashing: bool = false
 @onready var beamer: Area2D = $beamer
 #Shield, Homer ring, Extra hearts , Chest , Nukes (Seperately) -- A chest spawn every 100 score 
 #code related with shield
@@ -19,13 +20,16 @@ var life_steal: bool = true
 var soul_modifier
 var horizontal_speed = 1500
 func on_nuke_started():
-	
 	print("Hey i am a nuke")
 
 #dash mechanic 
 func _player_dash():
-	velocity.x += -1 * UP_SPEED  
+	if dashing:
+		return
+	
+	dashing = true
 	print("The player is in dash")
+	dash_timer.start()
 
 func _ready() -> void:	
 	soul_modifier  = 0
@@ -37,11 +41,14 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	if Input.is_action_pressed("dash"):
+	if Input.is_action_pressed("dash") and !dashing:
 		_player_dash()
+		velocity.x = 1 * DASH_SPEED
+		move_and_slide()
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y += get_gravity().y * delta
+
 
 	# Handle jump.
 
@@ -68,17 +75,19 @@ func _physics_process(delta: float) -> void:
 	
 
 func _on_beamer_body_entered(body: Node2D) -> void:
-	if body == StaticBody2D:
-		pass
+	if beamer_active:
+		if body == StaticBody2D:
+			return
 	
-	_kill_enemy(body)
+		_kill_enemy(body)
 
-func _on_kill_zone_body_entered(body: Node2D) -> void:
-	if extra_hearts >= 1:
-		extra_hearts -= 1
-		pass
-	if extra_hearts <= 1:
-		queue_free()
+func _on_kill_zone_body_entered(_body: Node2D) -> void:
+	if !dashing:
+		if extra_hearts >= 1:
+			extra_hearts -= 1
+			pass
+		if extra_hearts <= 1:
+			queue_free()
 
 
 
@@ -155,3 +164,8 @@ func life_steal_updater():
 			
 		
 		
+
+
+func _on_dash_timer_timeout() -> void:
+	print("The dash has ended")
+	dashing = false
