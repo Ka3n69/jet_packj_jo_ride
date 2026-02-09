@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bbh2uqsa4jr8q" path="res://scnes/gun.tscn" id="3_iyr13"]
 [ext_resource type="PackedScene" uid="uid://wucuuutcex7t" path="res://scnes/gravity_bouncer.tscn" id="4_yi1ki"]
 [ext_resource type="PackedScene" uid="uid://dqwqbxltm5wd4" path="res://scnes/rocket_mini_gun.tscn" id="6_tdu7y"]
+[ext_resource type="PackedScene" uid="uid://bkshnv3kwa0a7" path="res://scnes/shield.tscn" id="7_jf4p8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6fwmd"]
 size = Vector2(14, 9)
@@ -63,6 +64,8 @@ scale = Vector2(-0.39420968, 0.29023126)
 wait_time = 0.3
 one_shot = true
 ignore_time_scale = true
+
+[node name="shield" parent="." unique_id=1767311935 instance=ExtResource("7_jf4p8")]
 
 [connection signal="body_entered" from="kill_zone" to="." method="_on_kill_zone_body_entered"]
 [connection signal="body_entered" from="beamer" to="." method="_on_beamer_body_entered"]

@@ -1,3 +1,43 @@
 [gd_scene format=3 uid="uid://dekihxahm2utm"]
 
+[ext_resource type="Texture2D" uid="uid://cvldc6bd68qdu" path="res://icon.svg" id="1_lr2j2"]
+[ext_resource type="Script" uid="uid://cnjvlhpdeb6se" path="res://scripts/shield_enemy.gd" id="1_ojocm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b8avw"]
+radius = 82.0975
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ojocm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_btmpl"]
+size = Vector2(29, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cw62c"]
+size = Vector2(29, 178)
+
 [node name="Shield_enemy" type="Node2D" unique_id=116339906]
+script = ExtResource("1_ojocm")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1139053848]
+position = Vector2(-6, -6)
+scale = Vector2(1.0820313, 1)
+texture = ExtResource("1_lr2j2")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1891138145]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=340182700]
+position = Vector2(-4, -6)
+shape = SubResource("CircleShape2D_b8avw")
+
+[node name="enemy_shield" type="StaticBody2D" parent="." unique_id=1114473272]
+physics_material_override = SubResource("PhysicsMaterial_ojocm")
+
+[node name="Area2D" type="Area2D" parent="enemy_shield" unique_id=2132362669]
+position = Vector2(-121, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_shield/Area2D" unique_id=1883231701]
+position = Vector2(4.5, -6)
+shape = SubResource("RectangleShape2D_btmpl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_shield" unique_id=2037854260]
+position = Vector2(-116.5, -6)
+shape = SubResource("RectangleShape2D_cw62c")
