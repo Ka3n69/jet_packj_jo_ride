@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://cqgro6pqcdsun"]
 
-[ext_resource type="PackedScene" uid="uid://220vuhbvamr6" path="res://scnes/platform.tscn" id="1_t543e"]
+[ext_resource type="PackedScene" uid="uid://220vuhbvamr6" path="res://static_bodies/platform.tscn" id="1_t543e"]
 [ext_resource type="Script" uid="uid://cqpdkifm017jn" path="res://scripts/world.gd" id="1_vilfe"]
 [ext_resource type="PackedScene" uid="uid://dc4evfij02fvm" path="res://scnes/player.tscn" id="2_mwsyp"]
-[ext_resource type="PackedScene" uid="uid://ig8n35xxaof" path="res://scnes/enemy__spawner.tscn" id="3_vilfe"]
+[ext_resource type="PackedScene" uid="uid://dghayktje4l1s" path="res://enemies/spawners/enemy__spawner.tscn" id="3_m6h85"]
 [ext_resource type="PackedScene" uid="uid://dodderug0r5mi" path="res://scnes/gui.tscn" id="5_h8l28"]
-[ext_resource type="PackedScene" uid="uid://dd2c5kinsyx6u" path="res://scnes/loot_spawner.tscn" id="6_3d5fw"]
-[ext_resource type="PackedScene" uid="uid://cio2t0qbdcrrf" path="res://scnes/enemy_border.tscn" id="7_m6h85"]
+[ext_resource type="PackedScene" uid="uid://dd2c5kinsyx6u" path="res://enemies/spawners/loot_spawner.tscn" id="6_3d5fw"]
+[ext_resource type="PackedScene" uid="uid://cio2t0qbdcrrf" path="res://enemies/spawners/enemy_border.tscn" id="7_m6h85"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h8l28"]
 
@@ -26,6 +26,27 @@ position = Vector2(334, -60)
 scale = Vector2(3.5645661, 1.5289221)
 physics_material_override = SubResource("PhysicsMaterial_3d5fw")
 
+[node name="enemy _spawner" parent="." unique_id=498450006 groups=["enemy_spawner"] instance=ExtResource("3_m6h85")]
+position = Vector2(1541, 319)
+
+[node name="enemy _spawner6" parent="." unique_id=333682464 groups=["enemy_spawner"] instance=ExtResource("3_m6h85")]
+position = Vector2(1572, 46)
+
+[node name="enemy _spawner2" parent="." unique_id=1365244759 groups=["enemy_spawner"] instance=ExtResource("3_m6h85")]
+position = Vector2(1541, 482)
+
+[node name="enemy _spawner7" parent="." unique_id=868505955 groups=["enemy_spawner"] instance=ExtResource("3_m6h85")]
+position = Vector2(1515, 177)
+
+[node name="enemy _spawner3" parent="." unique_id=112985854 groups=["enemy_spawner"] instance=ExtResource("3_m6h85")]
+position = Vector2(1557, 699)
+
+[node name="enemy _spawner4" parent="." unique_id=1423566332 groups=["enemy_spawner"] instance=ExtResource("3_m6h85")]
+position = Vector2(1570, 887)
+
+[node name="enemy _spawner5" parent="." unique_id=2050848126 groups=["enemy_spawner"] instance=ExtResource("3_m6h85")]
+position = Vector2(1572, -43)
+
 [node name="player" parent="." unique_id=13170782 instance=ExtResource("2_mwsyp")]
 position = Vector2(197, 382)
 scale = Vector2(-5.012, 4.892)
@@ -33,18 +54,6 @@ scale = Vector2(-5.012, 4.892)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1139995869]
 position = Vector2(920, 515)
 scale = Vector2(0.5, 0.5)
-
-[node name="enemy _spawner2" parent="." unique_id=748174823 groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
-position = Vector2(1677, 829)
-
-[node name="enemy _spawner3" parent="." unique_id=939549015 groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
-position = Vector2(2262, 609)
-
-[node name="enemy _spawner4" parent="." unique_id=790401380 groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
-position = Vector2(1719, -41)
-
-[node name="enemy _spawner5" parent="." unique_id=1676790602 groups=["enemy_spawner"] instance=ExtResource("3_vilfe")]
-position = Vector2(1956, 107)
 
 [node name="gui" parent="." unique_id=2137245975 instance=ExtResource("5_h8l28")]
 anchors_preset = 10

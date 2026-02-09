@@ -3,7 +3,7 @@ extends Node2D
 #powerup goals
 #timer related variables
 signal increase_enemy_speed
-signal node_added(node)
+
 var enemy_scene : PackedScene
 var last_tome
 var game_timer_float: float = 0.0
@@ -44,7 +44,7 @@ func _ready() -> void:
 	score = -5
 	#code related tro enemy spawner
 	enemy_spawner_group = get_tree().get_nodes_in_group("enemy_spawner")
-	enemy_scene= preload("res://scnes/enemy.tscn")
+	enemy_scene= preload("res://enemies/brute/enemy.tscn")
 	
 	for spawner in enemy_spawner_group:
 		spawn_timer = spawner.get_node("spawn_cool_down")

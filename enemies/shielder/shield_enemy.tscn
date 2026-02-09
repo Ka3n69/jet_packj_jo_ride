@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://dekihxahm2utm"]
+[gd_scene format=3 uid="uid://bp6owqfbty2v"]
 
 [ext_resource type="Texture2D" uid="uid://cvldc6bd68qdu" path="res://icon.svg" id="1_lr2j2"]
-[ext_resource type="Script" uid="uid://cnjvlhpdeb6se" path="res://scripts/shield_enemy.gd" id="1_ojocm"]
+[ext_resource type="Script" path="res://scripts/shield_enemy.gd" id="1_ojocm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b8avw"]
 radius = 82.0975

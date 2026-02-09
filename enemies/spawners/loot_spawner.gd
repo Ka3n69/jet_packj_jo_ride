@@ -13,7 +13,7 @@ func create_item():
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	nuke = preload("res://scnes/nuke.tscn")
+	nuke = preload("res://weapons/nuke/nuke.tscn")
 	
 
 

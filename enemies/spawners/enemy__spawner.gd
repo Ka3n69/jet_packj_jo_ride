@@ -1,5 +1,5 @@
 extends Node2D
-var enemy_scene_common
+var enemy_scene
 enum Enemytype {
 	GRUNT,
 	
@@ -15,7 +15,7 @@ var working: bool = true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 
-		enemy_scene_common= preload("res://scnes/enemy.tscn")
+		enemy_scene= preload("res://enemies/brute/enemy.tscn")
 		
 	 # Replace with function body.
 
@@ -30,7 +30,7 @@ func enemy_pos():
 	if working:
 		var rng = randi_range(1,5)
 		var spawner = spawn_points.get_child(rng)
-		enemy = enemy_scene_common.instantiate()
+		enemy = enemy_scene.instantiate()
 		enemy.position = spawner.position
 		add_child(enemy)
 

@@ -10,7 +10,7 @@ func create_bullet():
 	bullet.global_position = gun_point.global_position
 	get_parent().get_parent().add_child(bullet)
 func _ready() -> void:
-	bullet_scene = preload("res://scnes/rocket.tscn")
+	bullet_scene = preload("res://weapons/rocket_mini_gun/rocket.tscn")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

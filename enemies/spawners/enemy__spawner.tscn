@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://ig8n35xxaof"]
+[gd_scene format=3 uid="uid://dghayktje4l1s"]
 
-[ext_resource type="Script" uid="uid://breyy35f0qoo" path="res://scripts/enemy__spawner.gd" id="1_2nbd6"]
+[ext_resource type="Script" uid="uid://breyy35f0qoo" path="res://enemies/spawners/enemy__spawner.gd" id="1_3tau8"]
 
 [node name="enemy _spawner" type="Node2D" unique_id=498450006]
-script = ExtResource("1_2nbd6")
+script = ExtResource("1_3tau8")
 
 [node name="spawn_cool_down" type="Timer" parent="." unique_id=1752106620]
 autostart = true
