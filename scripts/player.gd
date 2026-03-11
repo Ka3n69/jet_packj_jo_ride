@@ -1,5 +1,5 @@
 extends CharacterBody2D
-var beamer_active: bool = false
+var beamer_active: bool = true
 @onready var dash_timer: Timer = $dash_timer
 var DASH_SPEED = 16000
 var dashing: bool = false
@@ -75,6 +75,8 @@ func _physics_process(delta: float) -> void:
 	
 
 func _on_beamer_body_entered(body: Node2D) -> void:
+
+	
 	if beamer_active:
 		if body == StaticBody2D:
 			return
