@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b41woh8rgjir4" path="res://scripts/player.gd" id="1_6fwmd"]
 [ext_resource type="Texture2D" uid="uid://0yyafpjuwk0r" path="res://lilpataka.png" id="2_6fwmd"]
-[ext_resource type="PackedScene" uid="uid://kd2kpmbtw8p8" path="res://scnes/beamer.tscn" id="2_xtu23"]
-[ext_resource type="PackedScene" uid="uid://bbh2uqsa4jr8q" path="res://scnes/gun.tscn" id="3_iyr13"]
-[ext_resource type="PackedScene" uid="uid://wucuuutcex7t" path="res://scnes/gravity_bouncer.tscn" id="4_yi1ki"]
-[ext_resource type="PackedScene" uid="uid://dqwqbxltm5wd4" path="res://scnes/rocket_mini_gun.tscn" id="6_tdu7y"]
-[ext_resource type="PackedScene" uid="uid://bkshnv3kwa0a7" path="res://scnes/shield.tscn" id="7_jf4p8"]
+[ext_resource type="PackedScene" uid="uid://kd2kpmbtw8p8" path="res://weapons/beamer/beamer.tscn" id="2_xtu23"]
+[ext_resource type="PackedScene" uid="uid://bbh2uqsa4jr8q" path="res://weapons/normal_gun/gun.tscn" id="3_iyr13"]
+[ext_resource type="Texture2D" uid="uid://cvldc6bd68qdu" path="res://icon.svg" id="3_muds4"]
+[ext_resource type="PackedScene" uid="uid://wucuuutcex7t" path="res://weapons/gravity_bouncer/gravity_bouncer.tscn" id="4_yi1ki"]
+[ext_resource type="PackedScene" uid="uid://dqwqbxltm5wd4" path="res://weapons/rocket_mini_gun/rocket_mini_gun.tscn" id="6_tdu7y"]
+[ext_resource type="PackedScene" uid="uid://bkshnv3kwa0a7" path="res://weapons/shield/shield.tscn" id="7_jf4p8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6fwmd"]
 size = Vector2(14, 9)
@@ -38,6 +39,11 @@ position = Vector2(-1, 1.5)
 shape = SubResource("RectangleShape2D_6fwmd")
 
 [node name="beamer" parent="." unique_id=827282327 instance=ExtResource("2_xtu23")]
+
+[node name="Icon" type="Sprite2D" parent="beamer" unique_id=708371183]
+position = Vector2(1.5000005, 20.75)
+scale = Vector2(0.1796875, 0.16015625)
+texture = ExtResource("3_muds4")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1768990982]
 light_mask = 2

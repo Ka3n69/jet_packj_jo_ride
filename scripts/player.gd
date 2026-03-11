@@ -1,28 +1,41 @@
 extends CharacterBody2D
-var beamer_active: bool = true
+
+#Dash variables
 @onready var dash_timer: Timer = $dash_timer
 var DASH_SPEED = 16000
 var dashing: bool = false
-@onready var beamer: Area2D = $beamer
-#Shield, Homer ring, Extra hearts , Chest , Nukes (Seperately) -- A chest spawn every 100 score 
-#code related with shield
-@onready var shield: Area2D = $shield
 @onready var dash_position  = get_node("dash_position")
+
+#shield variables
 var shield_durability
 var shield_active: bool = true
+@onready var shield: Area2D = $shield
+
+#beamer variables
+@onready var beamer: Area2D = $beamer
+var beamer_active: bool = true
+
+#stat variables
 var xp
 var extra_hearts  : float = 0.1
-const UP_SPEED = 1500
-const DOWN_SPEED = 40
-@onready var platform: StaticBody2D = $"../platform"
-var starting_position
 var life_steal: bool = true
 var soul_modifier
+
+#physics variables
+const UP_SPEED = 1500
+const DOWN_SPEED = 40
 var horizontal_speed = 1500
+var starting_position
+
+#other
+@onready var platform: StaticBody2D = $"../platform"
+
+
+
 func on_nuke_started():
 	print("Hey i am a nuke")
 
-#dash mechanic 
+ 
 func _player_dash():
 	if dashing:
 		return
@@ -32,6 +45,7 @@ func _player_dash():
 	dash_timer.start()
 
 func _ready() -> void:	
+	
 	soul_modifier  = 0
 	shield_durability = 1
 	starting_position = position
@@ -40,7 +54,16 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	
+	if Input.is_action_just_pressed("beamer"):
+		beamer.monitoring = true
+		beamer.get_node("Icon").visible = true
+	else:
+		beamer.monitoring = false
+		beamer.get_node("Icon").visible = false
+
+
+
+
 	if Input.is_action_pressed("dash") and !dashing:
 		_player_dash()
 		velocity.x = 1 * DASH_SPEED
